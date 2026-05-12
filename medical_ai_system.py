@@ -35,23 +35,31 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 import matplotlib.pyplot as plt
 
 # ============================================================
-# DOWNLOAD NLTK DATA
+# DOWNLOAD NLTK PACKAGES
 # ============================================================
 
 nltk.download('punkt')
 nltk.download('punkt_tab')
 nltk.download('stopwords')
 nltk.download('wordnet')
+
+# IMPORTANT FIX
 nltk.download('averaged_perceptron_tagger')
+nltk.download('averaged_perceptron_tagger_eng')
+
 nltk.download('omw-1.4')
 
 # ============================================================
-# LOAD DATASET
+# PROJECT TITLE
 # ============================================================
 
 print("=" * 80)
 print("AI-BASED MEDICAL REPORT ANALYSIS & DIAGNOSIS SYSTEM")
 print("=" * 80)
+
+# ============================================================
+# LOAD DATASET
+# ============================================================
 
 try:
 
@@ -60,7 +68,7 @@ try:
 except:
 
     print("\nERROR: medical_reports.csv FILE NOT FOUND")
-    print("Make sure the dataset is in the same folder")
+    print("Place dataset in same folder")
     exit()
 
 # ============================================================
@@ -125,7 +133,7 @@ print("\nPREPROCESSING COMPLETED")
 # SHOW SAMPLE TOKENS
 # ============================================================
 
-print("\nSAMPLE PREPROCESSED TOKENS")
+print("\nSAMPLE TOKENS")
 
 for i in range(min(5, len(df))):
 
@@ -378,7 +386,8 @@ precision = precision_score(
 
     y_test,
     predictions,
-    average='weighted'
+    average='weighted',
+    zero_division=1
 
 )
 
@@ -386,7 +395,8 @@ recall = recall_score(
 
     y_test,
     predictions,
-    average='weighted'
+    average='weighted',
+    zero_division=1
 
 )
 
@@ -394,7 +404,8 @@ f1 = f1_score(
 
     y_test,
     predictions,
-    average='weighted'
+    average='weighted',
+    zero_division=1
 
 )
 
@@ -416,7 +427,17 @@ print("F1 Score :", round(f1, 4))
 
 print("\nCLASSIFICATION REPORT")
 
-print(classification_report(y_test, predictions))
+print(
+
+    classification_report(
+
+        y_test,
+        predictions,
+        zero_division=1
+
+    )
+
+)
 
 # ============================================================
 # CONFUSION MATRIX

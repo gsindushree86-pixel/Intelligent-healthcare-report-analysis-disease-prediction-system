@@ -1,0 +1,7 @@
+text,label
+Patient has fever and headache,Viral
+Patient has cough and cold,Viral
+High blood pressure detected,Chronic
+Diabetes with high sugar,Chronic
+Severe chest pain observed,Acute
+Sudden vomiting and fever,Acute
